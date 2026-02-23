@@ -1,19 +1,20 @@
-# Spring Modulith – Modular Monolith Example
+# Bookstore Modular Monolith (Spring Modulith)
 
-### Approach
+## Overview
+This project demonstrates a modular monolith architecture using Spring Modulith.
 
-* Used @ApplicationModule to define modules.
+## Modules
 
-* Restricted inventory to depend only on orders.
+- orders
+- inventory
 
-* Moved OrderValidator to orders.internal.
+## Key Design Decisions
 
-* Exposed OrderValidation as public API.
+- Used @ApplicationModule to define module boundaries
+- Kept orders.internal hidden
+- Exposed OrderValidation interface as public API
+- Used ApplicationModules.verify() to enforce architecture
 
-* Used package-private visibility for internal implementation.
-
-* Verified architecture using ApplicationModules.verify().
-
-### How to Run
+## How to Run
 
 mvn clean install
